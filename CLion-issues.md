@@ -55,6 +55,14 @@ This [comment](https://github.com/STMicroelectronics/STM32CubeF4/issues/69#issue
 It is necessary to edit the `.cfg` file to correctly set the clock settings that OpenOCD uses.
 This config file can be found here: `/usr/share/openocd/scripts/board/stm32f746g-disco.cfg`
 
-# Debug constantly jumps to ISR handler of system tick
+# Debug constantly jumps to ISR handler of system tick (Timer 6)
+
+Kind of a hack but you can look at the [`DBGMCU_APB1_FZ` registers](https://www.st.com/resource/en/reference_manual/rm0385-stm32f75xxx-and-stm32f74xxx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) page 1695, specifically the lower bits of the register:
+
+![image](https://github.com/user-attachments/assets/77644c66-233e-4beb-a9b1-e6f3b93bcc89)
+![image](https://github.com/user-attachments/assets/dd7afec5-59bc-4c26-bcba-6b19a2bdddef)
+
+
+
 
 
