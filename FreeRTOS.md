@@ -7,7 +7,7 @@ Some nice resources for learning how FreeRTOS (and RTOS in general) work:
 # Setup
 
 - Set the Timebase Source for HAL library to a basic timer such as TIM6/TIM7 (no input or output channels). Found under `SYS`.
-- Select `FreeRTOS` under `Middleware and Software Packs`.
+- Select `FreeRTOS` under `Middleware and Software Packs` and select either `CMSIS_V1` or `CMSIS_V2`.
 
 # Tasks
 
