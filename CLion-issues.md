@@ -1,0 +1,35 @@
+A list of issues encountered using CLion as the IDE.
+
+# Build error related to FPU
+
+**Issue**
+
+On building the following error occurs:
+
+```
+FAILED: CMakeFiles/sound_localizer.elf.dir/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM7/r0p1/port.c.obj 
+...
+...
+...
+/tmp/ccHhVNQP.s:541: Error: selected FPU does not support instruction -- `vstmdbeq r0!,{s16-s31}'
+/tmp/ccHhVNQP.s:565: Error: selected FPU does not support instruction -- `vldmiaeq r0!,{s16-s31}'
+[75/79] Building C object CMakeFiles/sound_localizer.elf.dir/Middlewares/Third_Party/FatFs/src/ff.c.obj
+ninja: build stopped: subcommand failed.
+``` 
+
+**Solution**
+
+As per discussion [here](https://intellij-support.jetbrains.com/hc/en-us/community/posts/360003561380-selected-processor-does-not-support-vstmdbeq-r0-s16-s31-in-Thumb-mode) the solution is to enable the hardware FPU in CubeMX under FreeRTOS:
+
+![image](https://github.com/user-attachments/assets/1ab24ee4-2edf-4168-9186-92b1cb4f8591)
+
+and uncomment the following lines for hardware FPU in the `CMakeLists.txt` as per the comment:
+
+```
+#Uncomment for hardware floating point
+#add_compile_definitions(ARM_MATH_CM4;ARM_MATH_MATRIX_CHECK;ARM_MATH_ROUNDING)
+#add_compile_options(-mfloat-abi=hard -mfpu=fpv4-sp-d16)
+#add_link_options(-mfloat-abi=hard -mfpu=fpv4-sp-d16)
+```
+
+After this builds fine.
