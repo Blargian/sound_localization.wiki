@@ -17,6 +17,7 @@ Some nice resources for learning how FreeRTOS (and RTOS in general) work:
 We can make tasks either from CubeMX under the FreeRTOS tab (middleware and software packs -> FreeRTOS) and you'll notice this get generated (if using CMSIS_V1):
 
 ```c
+osThreadId_t blink01Handle;
 osThreadDef(blink01, StartBlink01, osPriorityNormal, 0, 4096);
 blink01Handle = osThreadCreate(osThread(blink01), NULL);
 ```
