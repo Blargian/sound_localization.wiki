@@ -48,4 +48,10 @@ if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
 }
 ```
 
-This [comment](https://github.com/STMicroelectronics/STM32CubeF4/issues/69#issuecomment-1466808735) explains the issue.
+This [comment](https://github.com/STMicroelectronics/STM32CubeF4/issues/69#issuecomment-1466808735) explains the issue and also [this comment](https://www.eevblog.com/forum/microcontrollers/stm32-clock-gets-modified-when-debugger-is-connected/).
+
+**Solution**
+
+It is necessary to edit the `.cfg` file to correctly set the clock settings that OpenOCD uses.
+
+
