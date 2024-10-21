@@ -24,5 +24,11 @@ blink01Handle = osThreadCreate(osThread(blink01), NULL);
 or this if using CMSIS_V2:
 
 ```c
+osThreadId_t blink01Handle;
+const osThreadAttr_t blink01_attributes = {
+  .name = "blink01",
+  .stack_size = 4096 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
 blink01Handle = osThreadNew(StartBlink01, NULL, &blink01_attributes);
 ```
