@@ -23,7 +23,7 @@ As per discussion [here](https://intellij-support.jetbrains.com/hc/en-us/communi
 
 ![image](https://github.com/user-attachments/assets/1ab24ee4-2edf-4168-9186-92b1cb4f8591)
 
-and uncomment the following lines for hardware FPU in the `CMakeLists.txt` as per the comment:
+and uncomment the following lines for hardware FPU in the `CMakeLists_template.txt` as per the comment:
 
 ```
 #Uncomment for hardware floating point
@@ -32,4 +32,7 @@ and uncomment the following lines for hardware FPU in the `CMakeLists.txt` as pe
 #add_link_options(-mfloat-abi=hard -mfpu=fpv4-sp-d16)
 ```
 
-After this builds fine.
+Then run `tools -> cmake -> update CMake project with STM32CubeMX`
+After this builds fine. 
+
+Note: We make the change in the `_template` file and not the `CMakeLists.txt` file itself because otherwise the change will be reverted each time we regenerate the project configuration from CubeMX.
