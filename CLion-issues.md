@@ -55,4 +55,6 @@ This [comment](https://github.com/STMicroelectronics/STM32CubeF4/issues/69#issue
 It is necessary to edit the `.cfg` file to correctly set the clock settings that OpenOCD uses.
 This config file can be found here: `/usr/share/openocd/scripts/board/stm32f746g-disco.cfg`
 
+# Debug constantly jumps to ISR handler of system tick
+
 
