@@ -36,3 +36,16 @@ Then run `tools -> cmake -> update CMake project with STM32CubeMX`
 After this builds fine. 
 
 Note: We make the change in the `_template` file and not the `CMakeLists.txt` file itself because otherwise the change will be reverted each time we regenerate the project configuration from CubeMX.
+
+# Running under debug with OpenOCD triggers HAL RCC error handler
+
+When running under debug using OpenOCD we get stuck in the Error_Handler:
+
+```c
+if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+{
+    Error_Handler();
+}
+```
+
+This [comment](https://github.com/STMicroelectronics/STM32CubeF4/issues/69#issuecomment-1466808735) explains the issue.
